@@ -45,13 +45,10 @@ For basketball:
 .
 ├── README.md                          # This file
 ├── Soccer_Resilience_Analysis.ipynb   # Main analysis notebook (reproduces all results)
-├── download_openfootball.py           # Script to download soccer data from openfootball
-├── download_nba.py                    # Script to download NBA data via nba_api
 ├── soccer_resilience_full.csv         # All soccer team-game observations (7,600 rows)
 ├── soccer_resilience_model_data.csv   # Soccer teams losing at HT (2,197 rows)
 ├── nba_resilience_full.csv            # All NBA team-game observations (9,540 rows)
 ├── nba_resilience_model_data.csv      # NBA teams losing at HT (4,645 rows)
-├── fig_*.png / fig_*.html             # Generated figures
 └── requirements.txt                   # Python dependencies
 ```
 
@@ -89,13 +86,7 @@ The raw half-time scores (`ht_team`, `ht_opp`) are in the data files but exclude
    pip install -r requirements.txt
    ```
 
-3. The CSV data files are included, so you can run the notebook directly. If you want to re-download the raw data from scratch:
-   ```
-   python download_openfootball.py
-   python download_nba.py
-   ```
-
-4. Open and run `Soccer_Resilience_Analysis.ipynb` in Jupyter or VS Code.
+3. The CSV data files are included, so you can run the notebook directly. Open and run `Soccer_Resilience_Analysis.ipynb` in Jupyter or VS Code.
 
 ## Requirements
 

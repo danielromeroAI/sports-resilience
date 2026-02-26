@@ -37,6 +37,14 @@ Thumbs.db
 # Helper script (not part of the analysis)
 create_notebook.py
 
+# Download scripts (kept locally)
+download_nba.py
+download_openfootball.py
+
+# Generated figures (reproduced by the notebook)
+fig_*.png
+fig_*.html
+
 # Papers folder
 Papers/
 
