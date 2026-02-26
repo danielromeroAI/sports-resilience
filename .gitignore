@@ -1,0 +1,44 @@
+# Virtual environment
+.venv/
+
+# API caches (large, can be regenerated)
+nba_cache/
+ob_cache/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.synctex.gz
+*.spl
+
+# Compiled PDF (regenerate from .tex)
+*.pdf
+
+# Manuscript (not published yet)
+*.tex
+*.bib
+
+# Word conversions
+*.docx
+
+# Old versions
+Version 1/
+
+# IDE / OS
+.claude/
+.vscode/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Helper script (not part of the analysis)
+create_notebook.py
+
+# Papers folder
+Papers/
+
+# Extra notebooks not in the paper
+NBA_QuarterByQuarter_Analysis.ipynb
