@@ -1,107 +1,75 @@
-# Sports Resilience: A Performance-Based Framework
+# Do teams recover more often than their situations predict?
 
-This repository contains the code, data, and analysis for the paper:
+Code and data for the paper *Do teams recover more often than their situations predict? A
+performance-based test of team resilience in four professional sports*.
 
-**"A performance-based framework for resilience assessment in professional sport: a cross-sport analysis of soccer and basketball"**
+The analysis asks whether teams recover from deficits more often than the deficit, the time
+left, the strength of both teams and the venue predict, and whether any excess is specific
+to trailing. It covers 13,187 trailing situations:
 
-by Daniel Hernando Romero Rodriguez and Weimar Ardila-Rueda, submitted to the *International Journal of Performance Analysis in Sport*.
+| Sport | Competition and seasons | Focal checkpoint |
+|---|---|---|
+| Soccer | Premier League and La Liga, 2019/20 to 2023/24 | half-time |
+| Basketball | NBA regular season, 2020-21 to 2023-24 | half-time |
+| Baseball | MLB regular season, 2023 and 2024 | end of the sixth inning |
+| Ice hockey | NHL regular season, 2023-24 and 2024-25 | end of the second period |
 
----
-
-## What this project is about
-
-We wanted to answer a simple question: when a team is losing at half-time, how often do they come back?
-
-We looked at five seasons of English Premier League and Spanish La Liga soccer (2019/20 through 2023/24) and four seasons of NBA basketball (2020-21 through 2023-24). That gave us 3,800 soccer matches and 4,770 NBA games.
-
-It turns out that in both sports, teams trailing at the break recover about 25% of the time. That number is surprisingly stable across seasons, leagues, and two very different sports. But the reasons behind a comeback are different: in soccer, the size of the goal deficit is what matters most; in basketball, how good the team is (measured by win percentage) matters more than the point gap.
-
-## How the analysis works
-
-The analysis has three parts:
-
-1. **Markov chain model** -- We track how the score state at half-time (losing, drawing, winning) transitions to the final result (loss, draw, win). This gives a set of transition probabilities that tell you, for example, that a soccer team winning at half-time keeps that lead about 75% of the time.
-
-2. **Classification models** -- We train three models (logistic regression, random forest, and XGBoost) to predict whether a team trailing at half-time will recover. Logistic regression works best in both sports, which tells us the relationship between the predictors and recovery is fairly straightforward.
-
-3. **Statistical inference** -- We fit a separate logistic regression with statsmodels to get proper standard errors, confidence intervals, and p-values for each predictor.
-
-## What predicts a comeback
-
-For soccer:
-- The half-time goal deficit is the strongest predictor. Each extra goal down cuts the odds of recovery by about 76%.
-- Playing at home helps (about 54% better odds).
-- Team and opponent quality have a small but real effect.
-
-For basketball:
-- Team quality (pre-game win percentage) is the strongest predictor.
-- Opponent quality matters in the opposite direction.
-- The point deficit matters, but less than in soccer because basketball's high-scoring nature makes large leads easier to overcome.
-- Home court advantage is significant here too.
-
-## Repository structure
+## Reproducing the results
 
 ```
-.
-├── README.md                          # This file
-├── Soccer_Resilience_Analysis.ipynb   # Main analysis notebook (reproduces all results)
-├── soccer_resilience_full.csv         # All soccer team-game observations (7,600 rows)
-├── soccer_resilience_model_data.csv   # Soccer teams losing at HT (2,197 rows)
-├── nba_resilience_full.csv            # All NBA team-game observations (9,540 rows)
-├── nba_resilience_model_data.csv      # NBA teams losing at HT (4,645 rows)
-└── requirements.txt                   # Python dependencies
+pip install -r requirements.txt
+python code/resilience_framework.py
 ```
 
-## Data
+This takes about four minutes on a multi-core machine. It writes every number reported in
+the paper and supplement to `code/outputs/results.json`, and the figures (`fig_*.png`) to
+the repository root. No download is needed: the input data are included.
 
-**Soccer** -- Half-time and full-time scores from the [openfootball](https://github.com/openfootball/football.json) open data repository. Covers the English Premier League and Spanish La Liga.
+## Repository layout
 
-**NBA** -- Quarter-by-quarter scores from the official NBA statistics platform, accessed through the [nba_api](https://github.com/swar/nba_api) Python package.
+```
+code/
+  resilience_framework.py      the whole analysis (Levels 1-3, tables, figures)
+  plot_team_resilience.py      the two main-text team figures
+  download_football_data.py    soccer results and closing odds (Football-Data.co.uk)
+  download_openfootball.py     second soccer source, used to cross-check the scores
+  download_nba.py              NBA quarter scores, game logs and clutch ratings (nba_api)
+  odds_cache/                  Football-Data.co.uk files, one per league and season
+  ob_cache/                    openfootball files
+  nba_cache/                   cached NBA Stats responses
+  nba_resilience_full.csv      NBA, one row per team per game
+  soccer_resilience_full.csv   openfootball, one row per team per match (cross-check)
+  outputs/results.json         all reported numbers
+extended_resilience/
+  download_and_prepare_extended_data.py   MLB and NHL scores by inning and period
+  processed/                               the MLB and NHL files the analysis reads
+```
 
-Both download scripts cache their data locally so you only hit the APIs once.
+To rebuild the inputs from the original sources, run the download scripts. They cache
+every response and skip files that already exist. `download_nba.py` is slow because
+stats.nba.com limits the request rate.
 
-### Variables used in the models
+## Data sources
 
-| Variable | Description |
-|---|---|
-| `deficit_at_HT` | How many goals/points the team is trailing at half-time |
-| `home_away` | Whether the team is playing at home (1) or away (0) |
-| `team_position` / `team_win_pct` | Team strength: league position in soccer, win percentage in NBA |
-| `opponent_position` / `opp_win_pct` | Same as above, but for the opponent |
-| `season` | Which season the game belongs to |
-| `league` | EPL or La Liga (soccer only) |
+- Soccer: [Football-Data.co.uk](https://www.football-data.co.uk) (half-time and full-time
+  scores, Pinnacle closing odds) and [openfootball/football.json](https://github.com/openfootball/football.json)
+- NBA: NBA Stats via the [`nba_api`](https://github.com/swar/nba_api) package
+- MLB: MLB StatsAPI (`statsapi.mlb.com`)
+- NHL: NHL gamecenter API (`api-web.nhle.com`)
 
-The raw half-time scores (`ht_team`, `ht_opp`) are in the data files but excluded from the models because they are perfectly collinear with the deficit (`deficit = ht_opp - ht_team`).
+The data remain subject to the terms of their original providers.
 
-## How to reproduce
+## What the analysis does
 
-1. Clone this repo:
-   ```
-   git clone https://github.com/danielromeroAI/sports-resilience.git
-   cd sports-resilience
-   ```
-
-2. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-
-3. The CSV data files are included, so you can run the notebook directly. Open and run `Soccer_Resilience_Analysis.ipynb` in Jupyter or VS Code.
-
-## Requirements
-
-- Python 3.10+
-- pandas, numpy, matplotlib, seaborn, plotly
-- scikit-learn, xgboost, statsmodels
-- nba_api (only needed if re-downloading NBA data)
-- requests (only needed if re-downloading soccer data)
-
-## Citation
-
-If you use this framework or data in your work, please cite:
-
-> Romero Rodriguez, D.H. and Ardila-Rueda, W. (2025). A performance-based framework for resilience assessment in professional sport: a cross-sport analysis of soccer and basketball. *International Journal of Performance Analysis in Sport* (submitted).
-
-## License
-
-This project is released under the MIT License.
+- **Level 1.** Recovery rates at every checkpoint, and a logistic expectation model of
+  recovery at the focal checkpoint (deficit, venue, strength of both teams). It is validated
+  on held-out seasons.
+- **Level 2.** Tests whether earlier margins add information once the current margin is
+  known.
+- **Level 3.** A team resilience index (observed minus expected recoveries when trailing),
+  with the following checks:
+  - heterogeneity tests and empirical-Bayes shrinkage;
+  - carry-over from earlier to later seasons;
+  - a joint log-odds model that separates general team performance from performance
+    specific to trailing;
+  - a simulation of the effect sizes the design can detect.

@@ -1,52 +1,65 @@
-# Virtual environment
-.venv/
+# Only the analysis code, its inputs and outputs are published.
+# Manuscripts, drafts, reference PDFs and working notes stay local.
 
-# API caches (large, can be regenerated)
-nba_cache/
-ob_cache/
-
-# LaTeX build artifacts
+# Manuscript and submission files
+*.tex
+*.bib
+*.pdf
+*.docx
 *.aux
 *.bbl
 *.blg
 *.log
-*.synctex.gz
+*.out
 *.spl
-
-# Compiled PDF (regenerate from .tex)
-*.pdf
-
-# Manuscript (not published yet)
-*.tex
-*.bib
-
-# Word conversions
-*.docx
-
-# Old versions
+*.synctex.gz
+IJPAS_submission/
+Previous Versions/
 Version 1/
+Version 3/
+Papers/
+CLAUDE.md
+PAPER_CODE_MANIFEST.md
+r.json
 
-# IDE / OS
-.claude/
-.vscode/
-__pycache__/
-*.pyc
-.DS_Store
-Thumbs.db
+# Separate project
+Resilience MDP/
 
-# Helper script (not part of the analysis)
-create_notebook.py
-
-# Download scripts (kept locally)
-download_nba.py
-download_openfootball.py
-
-# Generated figures (reproduced by the notebook)
+# Generated figures (python code/resilience_framework.py recreates them)
 fig_*.png
 fig_*.html
+figures_archive/
 
-# Papers folder
-Papers/
+# Earlier versions of the analysis and manuscript tooling
+code/resilience_framework_v*.py
+code/outputs_v*/
+code/make_ijpas.py
+code/citation_context.py
+code/fetch_papers.py
+code/verify_references.py
+code/write_reference_audit.py
+code/create_notebook.py
+code/*.ipynb
+code/extended_classification.py
+code/fig_*.png
+code/soccer_deficit_data.csv
+code/soccer_feature_importance.csv
+code/soccer_markov_matrix.csv
+code/soccer_roc_data.npz
+code/*_model_data.csv
+extended_resilience/figures/
+extended_resilience/outputs/
+extended_resilience/raw/
+extended_resilience/processed/tennis_cumulative_states.csv
+extended_resilience/processed/*_v8.csv
+extended_resilience/processed/dataset_summary.csv
+extended_resilience/*.ipynb
 
-# Extra notebooks not in the paper
-NBA_QuarterByQuarter_Analysis.ipynb
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
